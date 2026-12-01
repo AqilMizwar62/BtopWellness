@@ -1,0 +1,14 @@
+{
+  "name": "btop-wellness-website",
+  "version": "1.0.0",
+  "description": "Laman Web Rasmi BTOP Wellness - Kesejahteraan & Kesihatan Holistik",
+  "scripts": {
+    "dev": "python -m http.server 3000 --bind 127.0.0.1",
+    "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
+

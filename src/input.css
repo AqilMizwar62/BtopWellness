@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Set pointer affordances once in the base layer after Tailwind preflight */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="range"],
+  input[type="color"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background-color: #16463A;
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid #16463A;
+    outline-offset: 2px;
+  }
+
+  .surface-dark :focus-visible {
+    outline: 2px solid #E6EFEA;
+    outline-offset: 2px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  top: -64px;
+  left: 16px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  background-color: #0B241E;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+dialog::backdrop {
+  background-color: rgba(11, 36, 30, 0.55);
+}
+
+.flip-card {
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card:hover .flip-card-front {
+  border-color: #16463A;
+}
+
+.flip-card[data-flipped="true"] .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  pointer-events: none;
+}
+
+.flip-card[data-flipped="true"] .flip-card-front {
+  pointer-events: none;
+}
+
+.flip-card[data-flipped="true"] .flip-card-back {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .flip-card .flip-card-inner {
+    transition: none !important;
+  }
+
+  .flip-card[data-flipped="true"] .flip-card-inner {
+    transform: none !important;
+  }
+
+  .flip-card .flip-card-back {
+    display: none;
+  }
+
+  .flip-card[data-flipped="true"] .flip-card-front {
+    display: none;
+  }
+
+  .flip-card[data-flipped="true"] .flip-card-back {
+    display: flex;
+    transform: none !important;
+  }
+}
